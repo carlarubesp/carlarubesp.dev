@@ -64,6 +64,14 @@ def test_the_language_changes_and_is_remembered(page: Page) -> None:
         expect(heading(page, address)).to_have_text(english)
 
 
+def test_the_english_link_opens_in_english(page: Page) -> None:
+    page.goto("/en/#contacto")
+    expect(heading(page, "#contacto")).to_have_text("Contact")
+    page.get_by_role("button", name="Español").click()
+    page.reload()
+    expect(heading(page, "#contacto")).to_have_text("Contacto")
+
+
 def test_clicking_the_water_moves_one_stop(page: Page) -> None:
     page.set_viewport_size({"width": 1366, "height": 768})
     page.goto("/#proyectos")

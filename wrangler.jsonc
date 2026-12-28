@@ -1,0 +1,6 @@
+{
+  // Cloudflare serves the site folder as it is: there is no server code
+  "name": "carlarubesp-dev",
+  "compatibility_date": "2026-12-28",
+  "assets": { "directory": "./site" }
+}
