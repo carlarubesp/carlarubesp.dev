@@ -9,12 +9,24 @@ the real terrain around L'Aquila, Italy, where I spent my Erasmus year.
 
 ## Status
 
-Work in progress. The design is finished; the site is now being split into
-readable files, tested and prepared for publication.
+Work in progress. The design is finished; the texts, the photograph and the
+publication are still to come.
+
+## Where things are
+
+| What | Where |
+| --- | --- |
+| The texts of every screen, in both languages | `site/js/texts.js` |
+| River, terrain and trees | `site/js/landscape.js` |
+| The drawing of each project | `site/js/scenes.js` |
+| Navigation, camera and animations | `site/js/page.js` |
+| Terrain heights | `site/js/relief.js` |
+
+To see it, run `python3 -m http.server --directory site` and open
+<http://localhost:8000>. The tests in `tests/` run on GitHub for every pull
+request.
 
 ## Licence
 
 The code is under the [MIT licence](LICENSE). The texts and photographs are not:
 see [CREDITS.md](CREDITS.md), which also lists the font and the terrain data.
-
-How changes are made is described in [CONTRIBUTING.md](CONTRIBUTING.md).
