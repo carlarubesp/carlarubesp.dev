@@ -25,6 +25,22 @@ This document describes how changes are proposed, reviewed and released.
 - **Before refactoring untested code, characterize it:** write tests that pin
   down what it does today and keep them green through the refactor.
 
+The tests open the site in a real browser with [Playwright](https://playwright.dev/python/).
+They run on GitHub for every pull request. To run them on your computer, with
+[uv](https://docs.astral.sh/uv/) installed:
+
+```bash
+uv sync
+uv run playwright install chromium-headless-shell   # about 140 MB, only once
+uv run pytest
+```
+
+To see the site while you work on it:
+
+```bash
+python3 -m http.server --bind 127.0.0.1 --directory site 8000
+```
+
 ## Versioning
 
 [Semantic Versioning](https://semver.org/). `v1.0.0` is the first published site.
