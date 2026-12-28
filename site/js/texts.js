@@ -64,8 +64,8 @@ PROY=[
   'xfuzzy-control-vehiculo',di(`Código y memoria en GitHub`,`Code and report on GitHub`)],
  ['barco',di(`Gemelo digital ASV`,`ASV digital twin`),di(`Gemelo digital ASV`,`ASV digital twin`),
   di(`Robótica, Simulación, en curso`,`Robotics, Simulation, in progress`),
-  di(`Mi TFG en la Escuela Técnica Superior de Ingeniería Informática de Sevilla, en progreso. Estoy creando un gemelo digital del dron de superficie BlueBoat, usando Gazebo y ROS 2, para la detección de basura flotante y vertidos de combustible en entornos hidrológicos (ríos, lagos y puertos).`,
-     `My final-year project at the School of Computer Engineering in Seville, in progress. I am building a digital twin of the BlueBoat surface drone, using Gazebo and ROS 2, to detect floating litter and fuel spills in rivers, lakes and harbours.`),
+  di(`Mi TFG en la Escuela Técnica Superior de Ingeniería Informática de Sevilla, en progreso. Estoy creando un gemelo digital del dron de superficie BlueBoat, usando Gazebo y ROS 2, para la detección de basura flotante y vertidos de combustible en ríos, lagos y puertos.`,
+     `My final-year project at the School of Computer Engineering in Seville, in progress. I am building a digital twin of the BlueBoat surface drone, using Gazebo and ROS 2, to detect floating litter and fuel spills in rivers, lakes and ports.`),
   'gemelo-digital-asv',di(`Código en GitHub`,`Code on GitHub`)],
  ['discriminacion',di(`Discriminación y legislación de la IA`,`AI discrimination and legislation`),di(`Discriminación de la IA`,`AI discrimination`),
   di(`Gobernanza de IA, Derecho, 2026`,`AI governance, Law, 2026`),
@@ -86,7 +86,7 @@ const otros=['otros',nOtros,`<h2>${nOtros}</h2><ul class="otros">${OTROS.map(([r
 
 PAG={
  sobre:{alto:`<section class="portada conFoto" id="quien"><div class="texto"><h1>${di(`Hola, soy Carla`,`Hi, I’m Carla`)}</h1><p class="entrada">${di(`Construyo sistemas que leen datos del mundo real y reaccionan a ellos.`,`I build systems that read real-world data and react to it.`)}</p>
-   <p>${di(`Soy estudiante de último curso de Ingeniería del Software en la ETSII de Sevilla. Estoy centrada principalmente en IoT y DevOps, con ganas de avanzar hacia datos y cloud.`,`I’m a final-year Software Engineering student at the ETSII in Seville. I focus mainly on IoT and DevOps, and I want to move towards data and cloud.`)}</p>
+   <p>${di(`Soy estudiante de último curso de Ingeniería del Software en la ETSII de Sevilla. Estoy centrada principalmente en IoT, DevOps y gestión de proyectos, con ganas de avanzar hacia datos y cloud.`,`I’m a final-year Software Engineering student at the ETSII in Seville. I focus mainly on IoT, DevOps and project management, and I want to move towards data and cloud.`)}</p>
    ${parrafos('quien',di(`un párrafo tuyo: qué te gusta de lo que haces o cómo trabajas`,`a paragraph of yours: what you like about your work or how you work`))}</div><img class="foto" alt="${di(`Carla habla desde el atril en InnoSoft Days XIV`,`Carla speaking at the lectern at InnoSoft Days XIV`)}" width="480" height="600"></section>`,
   puntos:[
   ['quien',di(`Quién soy`,`Who I am`)],
