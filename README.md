@@ -17,6 +17,7 @@ publication are still to come.
 | What | Where |
 | --- | --- |
 | The texts of every screen, in both languages | `site/js/texts.js` |
+| My CV, one PDF per language | `site/cv/` |
 | River, terrain and trees | `site/js/landscape.js` |
 | The drawing of each project | `site/js/scenes.js` |
 | Navigation, camera and animations | `site/js/page.js` |
@@ -30,5 +31,5 @@ request.
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). The texts and photographs are not:
-see [CREDITS.md](CREDITS.md), which also lists the font and the terrain data.
+The code is under the [MIT licence](LICENSE). The texts, photographs and CV are
+not: see [CREDITS.md](CREDITS.md), which also lists the font and the terrain data.
