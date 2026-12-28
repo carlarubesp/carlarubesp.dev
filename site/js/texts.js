@@ -8,8 +8,8 @@
 const MIO={
 
 /* Sobre mí: qué te gusta de lo que haces o cómo trabajas */
-quien:``,
-quien_en:``,
+quien:`Me encanta liderar equipos y construir sistemas autónomos que sean útiles para la gente.`,
+quien_en:`I love leading teams and building autonomous systems that are useful to people.`,
 
 /* Contacto: una frase con lo que buscas ahora */
 busco:`Me interesa todo tipo de proyectos, así que no tengas miedo y escríbeme.`,
