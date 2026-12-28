@@ -21,6 +21,8 @@ publication are still to come.
 | The drawing of each project | `site/js/scenes.js` |
 | Navigation, camera and animations | `site/js/page.js` |
 | Terrain heights | `site/js/relief.js` |
+| The link that opens it in English, `/en` | `site/en/index.html` |
+| How Cloudflare serves it | `wrangler.jsonc` |
 
 To see it, run `python3 -m http.server --directory site` and open
 <http://localhost:8000>. The tests in `tests/` run on GitHub for every pull
