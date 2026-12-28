@@ -165,7 +165,7 @@ def test_nothing_overflows_sideways(
         outside = page.evaluate(
             """() => {
               const width = document.documentElement.clientWidth;
-              const seen = 'header a, header button, #puntos a, main img, main span,'
+              const seen = 'header a, header button, #puntos, main img, main span,'
                 + 'main :is(h1, h2, p, a, li):not(.oculto)';
               return [...document.querySelectorAll(seen)]
                 .filter(e => !e.closest('[inert]') && e.checkVisibility())
@@ -183,11 +183,21 @@ def test_nothing_overflows_sideways(
         ), f"{address} scrolls sideways"
 
 
+def test_on_a_phone_the_list_slides_to_its_last_entry(page: Page) -> None:
+    page.set_viewport_size({"width": 375, "height": 812})
+    open_screen(page, "#sobre")
+    last = page.locator("#puntos a").last
+    expect(last).not_to_be_in_viewport()
+    page.locator("#puntos").hover()
+    page.mouse.wheel(1000, 0)
+    expect(last).to_be_in_viewport(ratio=1)
+
+
 def test_contact_links(page: Page) -> None:
     open_screen(page, "#contacto")
     contact = page.locator(".parada.va")
-    for name, url in [("carlarubesp@gmail.com", MAIL)]:
-        expect(contact.get_by_role("link", name=name)).to_have_attribute("href", url)
+    mail = contact.get_by_role("link", name="carlarubesp@gmail.com")
+    expect(mail).to_have_attribute("href", MAIL)
     links = contact.get_by_role("link", name="carlarubesp", exact=True)
     expect(links.nth(0)).to_have_attribute("href", LINKEDIN)
     expect(links.nth(1)).to_have_attribute("href", GITHUB)
