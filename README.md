@@ -16,7 +16,7 @@ publication are still to come.
 
 | What | Where |
 | --- | --- |
-| Every text, in both languages | `site/js/texts.js` |
+| The texts of every screen, in both languages | `site/js/texts.js` |
 | River, terrain and trees | `site/js/landscape.js` |
 | The drawing of each project | `site/js/scenes.js` |
 | Navigation, camera and animations | `site/js/page.js` |
