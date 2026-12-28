@@ -189,7 +189,7 @@ function marco(){
  $('#pestanas').setAttribute('aria-label',di('Pestañas','Tabs'));$('#puntos').setAttribute('aria-label',di('En esta página','On this page'));$('.baja').setAttribute('aria-label',di('Seguir bajando','Keep scrolling'));
  const b=$('.idioma');b.textContent=di('English','Español');b.lang=di('en','es');
 }
-function cambiaIdioma(){const y=scrollY;EN=!EN;guardado.idioma=di('es','en');guarda();textos();marco();abierta='';soloIdioma=true;ruta();soloIdioma=false;if(!enRio())scrollTo(0,y)}
+function cambiaIdioma(){const y=scrollY;EN=!EN;guardado.idioma=di('es','en');guarda();history.replaceState(null,'',location.pathname+location.hash);textos();marco();abierta='';soloIdioma=true;ruta();soloIdioma=false;if(!enRio())scrollTo(0,y)}
 marco();
 history.scrollRestoration='manual';
 addEventListener('hashchange',ruta);

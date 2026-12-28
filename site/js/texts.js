@@ -24,7 +24,8 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], r
 /* El idioma elegido se recuerda en este navegador */
 const guardado=(()=>{try{return JSON.parse(localStorage.getItem('carla-portfolio'))||{}}catch{return{}}})();
 const guarda=()=>{try{localStorage.setItem('carla-portfolio',JSON.stringify(guardado))}catch{}};
-let EN=guardado.idioma=='en';
+/* Un enlace puede elegir el idioma: /?lang=en */
+let EN=(new URLSearchParams(location.search).get('lang')||guardado.idioma)=='en';
 /* Cada texto va dos veces: di(`en español`,`in English`) */
 const di=(es,en)=>EN?en:es;
 const datos=f=>`<ul class="datos">${f.map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join('')}</ul>`;
