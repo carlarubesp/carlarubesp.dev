@@ -16,5 +16,3 @@ readable files, tested and prepared for publication.
 
 The code is under the [MIT licence](LICENSE). The texts and photographs are not:
 see [CREDITS.md](CREDITS.md), which also lists the font and the terrain data.
-
-How changes are made is described in [CONTRIBUTING.md](CONTRIBUTING.md).
