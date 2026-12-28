@@ -9,8 +9,22 @@ the real terrain around L'Aquila, Italy, where I spent my Erasmus year.
 
 ## Status
 
-Work in progress. The design is finished; the site is now being split into
-readable files, tested and prepared for publication.
+Work in progress. The design is finished; the texts, the photograph and the
+publication are still to come.
+
+## Where things are
+
+| What | Where |
+| --- | --- |
+| Every text, in both languages | `site/js/texts.js` |
+| River, terrain and trees | `site/js/landscape.js` |
+| The drawing of each project | `site/js/scenes.js` |
+| Navigation, camera and animations | `site/js/page.js` |
+| Terrain heights | `site/js/relief.js` |
+
+To see it, run `python3 -m http.server --directory site` and open
+<http://localhost:8000>. The tests in `tests/` run on GitHub for every pull
+request.
 
 ## Licence
 
