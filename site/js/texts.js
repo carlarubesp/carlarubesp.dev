@@ -8,8 +8,8 @@
 const MIO={
 
 /* Sobre mí: qué te gusta de lo que haces o cómo trabajas */
-quien:``,
-quien_en:``,
+quien:`Me encanta liderar equipos y construir sistemas autónomos que sean útiles para la gente.`,
+quien_en:`I love leading teams and building autonomous systems that are useful to people.`,
 
 /* Contacto: una frase con lo que buscas ahora */
 busco:`Me interesa todo tipo de proyectos, así que no tengas miedo y escríbeme.`,
@@ -49,29 +49,29 @@ function textos(){
 PEST=[['sobre',di(`Sobre mí`,`About me`)],['proyectos',di(`Proyectos`,`Projects`)],['contacto',di(`Contacto`,`Contact`)]];
 
 /* Proyectos principales. El orden es el de la lista. Cada uno lleva, en este orden:
-   nombre, nombre corto para la lista de la izquierda, campo y año, descripción (la de LinkedIn),
-   repositorio de GitHub y texto de ese enlace */
+   nombre, nombre corto para la lista de la izquierda, campo y año, descripción (la de LinkedIn)
+   y repositorio de GitHub */
 PROY=[
  ['invernadero',di(`Invernadero autónomo`,`Autonomous greenhouse`),di(`Invernadero autónomo`,`Autonomous greenhouse`),
   di(`IoT, DevOps, 2026`,`IoT, DevOps, 2026`),
   di(`Un invernadero autónomo simulado que funciona con arquitectura MAPE-K y vigila seis métricas para mantener vivas las plantas (usando Python, MQTT, FastAPI y Docker).`,
      `A simulated autonomous greenhouse that runs on a MAPE-K architecture and watches six metrics to keep its plants alive (using Python, MQTT, FastAPI and Docker).`),
-  'autonomous-greenhouse',di(`Código en GitHub`,`Code on GitHub`)],
+  'autonomous-greenhouse'],
  ['aparcar',di(`Aparcamiento con lógica fuzzy`,`Parking with fuzzy logic`),di(`Lógica fuzzy`,`Fuzzy logic`),
   di(`Soft computing, Control, 2026`,`Soft computing, Control, 2026`),
   di(`Controladores neuro-fuzzy que aparcan marcha atrás un coche simulado y frenan ante un obstáculo.`,
      `Neuro-fuzzy controllers that reverse a simulated car into its parking spot and brake when there is an obstacle.`),
-  'xfuzzy-control-vehiculo',di(`Código y memoria en GitHub`,`Code and report on GitHub`)],
+  'xfuzzy-control-vehiculo'],
  ['barco',di(`Gemelo digital ASV`,`ASV digital twin`),di(`Gemelo digital ASV`,`ASV digital twin`),
   di(`Robótica, Simulación, en curso`,`Robotics, Simulation, in progress`),
-  di(`Mi TFG en la Escuela Técnica Superior de Ingeniería Informática de Sevilla, en progreso. Estoy creando un gemelo digital del dron de superficie BlueBoat, usando Gazebo y ROS 2, para la detección de basura flotante y vertidos de combustible en entornos hidrológicos (ríos, lagos y puertos).`,
-     `My final-year project at the School of Computer Engineering in Seville, in progress. I am building a digital twin of the BlueBoat surface drone, using Gazebo and ROS 2, to detect floating litter and fuel spills in rivers, lakes and harbours.`),
-  'gemelo-digital-asv',di(`Código en GitHub`,`Code on GitHub`)],
+  di(`Mi TFG en la Escuela Técnica Superior de Ingeniería Informática de Sevilla, en progreso. Estoy creando un gemelo digital del dron de superficie BlueBoat, usando Gazebo y ROS 2, para la detección de basura flotante y vertidos de combustible en ríos, lagos y puertos.`,
+     `My final-year project at the School of Computer Engineering in Seville, in progress. I am building a digital twin of the BlueBoat surface drone, using Gazebo and ROS 2, to detect floating litter and fuel spills in rivers, lakes and ports.`),
+  'gemelo-digital-asv'],
  ['discriminacion',di(`Discriminación y legislación de la IA`,`AI discrimination and legislation`),di(`Discriminación de la IA`,`AI discrimination`),
   di(`Gobernanza de IA, Derecho, 2026`,`AI governance, Law, 2026`),
   di(`Un ensayo sobre la discriminación algorítmica, el RGPD y el AI Act.`,
      `An essay on algorithmic discrimination, the GDPR and the AI Act.`),
-  'eu-algorithmic-discrimination',di(`Ensayo en GitHub`,`Essay on GitHub`)]];
+  'eu-algorithmic-discrimination']];
 
 /* Lo que va después de los cuatro principales. Lo demás se ve en GitHub */
 OTROS=[
@@ -81,12 +81,13 @@ OTROS=[
   di(`Programa los entrenamientos, avisa a quien juega y guarda los resultados.`,`It schedules practice matches, notifies the players and stores the results.`)]];
 
 const nOtros=di(`Otros trabajos`,`Other work`);
-const fila=([k,n,corto,campo,d,rep,ver])=>[k,corto,`<p class="campo">${campo}</p><h2>${n}</h2><p>${d}</p><p class="enlaces">${web(repo(rep),ver)}</p>`];
+const nEnlace=di(`Enlace en GitHub`,`Link on GitHub`);
+const fila=([k,n,corto,campo,d,rep])=>[k,corto,`<p class="campo">${campo}</p><h2>${n}</h2><p>${d}</p><p class="enlaces">${web(repo(rep),nEnlace)}</p>`];
 const otros=['otros',nOtros,`<h2>${nOtros}</h2><ul class="otros">${OTROS.map(([r,n,d])=>`<li>${web(repo(r),n)}<span>${d}</span></li>`).join('')}</ul><p>${di(`El resto está en`,`The rest is on`)} ${web(GH,di(`mi GitHub`,`my GitHub`))}.</p>`];
 
 PAG={
  sobre:{alto:`<section class="portada conFoto" id="quien"><div class="texto"><h1>${di(`Hola, soy Carla`,`Hi, I’m Carla`)}</h1><p class="entrada">${di(`Construyo sistemas que leen datos del mundo real y reaccionan a ellos.`,`I build systems that read real-world data and react to it.`)}</p>
-   <p>${di(`Soy estudiante de último curso de Ingeniería del Software en la ETSII de Sevilla. Estoy centrada principalmente en IoT y DevOps, con ganas de avanzar hacia datos y cloud.`,`I’m a final-year Software Engineering student at the ETSII in Seville. I focus mainly on IoT and DevOps, and I want to move towards data and cloud.`)}</p>
+   <p>${di(`Soy estudiante de último curso de Ingeniería del Software en la ETSII de Sevilla. Estoy centrada principalmente en IoT, DevOps y gestión de proyectos, con ganas de avanzar hacia datos y cloud.`,`I’m a final-year Software Engineering student at the ETSII in Seville. I focus mainly on IoT, DevOps and project management, and I want to move towards data and cloud.`)}</p>
    ${parrafos('quien',di(`un párrafo tuyo: qué te gusta de lo que haces o cómo trabajas`,`a paragraph of yours: what you like about your work or how you work`))}</div><img class="foto" alt="${di(`Carla habla desde el atril en InnoSoft Days XIV`,`Carla speaking at the lectern at InnoSoft Days XIV`)}" width="480" height="600"></section>`,
   puntos:[
   ['quien',di(`Quién soy`,`Who I am`)],
@@ -100,7 +101,7 @@ PAG={
    <p>${di(`También soy segunda entrenadora de equipos amateur de Valorant, en Game Changers.`,`I’m also an assistant coach for amateur Valorant teams, in Game Changers.`)}</p>
    <p>${di(`Siempre tengo un libro a medias, pero mi favorito será siempre El nombre del viento, de Patrick Rothfuss.`,`I always have a book on the go, but my favourite will always be The Name of the Wind, by Patrick Rothfuss.`)}</p>`]]},
  proyectos:{puntos:[...PROY.map(fila),otros]},
- contacto:{puntos:[['contacto',di(`Contacto`,`Contact`),`<h2>${di(`Contacto`,`Contact`)}</h2><p>${frase('busco',di(`una frase tuya con lo que buscas ahora`,`a sentence of yours about what you are looking for`))}</p>${datos([[`Gmail`,`<a href="mailto:${MIO.correo}">${MIO.correo}</a>`],[`LinkedIn`,web(LI,'carlarubesp')],[`GitHub`,web(GH,'carlarubesp')],[`CV`,F(di(`el nuevo, cuando lo rehagas`,`the new one, once it is redone`))]])}`]]}};
+ contacto:{puntos:[['contacto',di(`Contacto`,`Contact`),`<h2>${di(`Contacto`,`Contact`)}</h2><p>${frase('busco',di(`una frase tuya con lo que buscas ahora`,`a sentence of yours about what you are looking for`))}</p>${datos([[`Gmail`,`<a href="mailto:${MIO.correo}">${MIO.correo}</a>`],[`LinkedIn`,web(LI,'carlarubesp')],[`GitHub`,web(GH,'carlarubesp')],[`CV`,web(di(`cv/carla-rubio-cv-es.pdf`,`cv/carla-rubio-cv-en.pdf`),di(`Ver mi CV`,`View my CV`))]])}`]]}};
 
 PIE=`<footer class="pie"><a href="mailto:${MIO.correo}">Gmail</a>${web(LI,'LinkedIn')}${web(GH,'GitHub')}<p class="credito">${di(`El fondo es el relieve real de L’Aquila, donde hice el Erasmus. Datos: Mapzen, EU-DEM (Copernicus, Unión Europea).`,`The background is the real terrain of L’Aquila, where I did my Erasmus. Data: Mapzen, EU-DEM (Copernicus, European Union).`)}</p></footer>`;
 /* El río: Proyectos y Contacto son paradas de un mismo camino */

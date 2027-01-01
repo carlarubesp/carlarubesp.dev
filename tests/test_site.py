@@ -128,3 +128,18 @@ def test_nothing_overflows_sideways(page: Page, width: int) -> None:
             }"""
         )
         assert outside == [], f"outside the screen on {address}"
+
+
+@pytest.mark.parametrize(
+    ("language", "name", "file"),
+    [
+        ("es", "Ver mi CV", "cv/carla-rubio-cv-es.pdf"),
+        ("en", "View my CV", "cv/carla-rubio-cv-en.pdf"),
+    ],
+)
+def test_the_cv_opens_in_the_language_of_the_page(
+    page: Page, language: str, name: str, file: str
+) -> None:
+    page.goto(f"/?lang={language}#contacto")
+    expect(page.get_by_role("link", name=name)).to_have_attribute("href", file)
+    assert page.request.get(f"/{file}").body().startswith(b"%PDF")
