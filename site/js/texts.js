@@ -49,29 +49,29 @@ function textos(){
 PEST=[['sobre',di(`Sobre mí`,`About me`)],['proyectos',di(`Proyectos`,`Projects`)],['contacto',di(`Contacto`,`Contact`)]];
 
 /* Proyectos principales. El orden es el de la lista. Cada uno lleva, en este orden:
-   nombre, nombre corto para la lista de la izquierda, campo y año, descripción (la de LinkedIn),
-   repositorio de GitHub y texto de ese enlace */
+   nombre, nombre corto para la lista de la izquierda, campo y año, descripción (la de LinkedIn)
+   y repositorio de GitHub */
 PROY=[
  ['invernadero',di(`Invernadero autónomo`,`Autonomous greenhouse`),di(`Invernadero autónomo`,`Autonomous greenhouse`),
   di(`IoT, DevOps, 2026`,`IoT, DevOps, 2026`),
   di(`Un invernadero autónomo simulado que funciona con arquitectura MAPE-K y vigila seis métricas para mantener vivas las plantas (usando Python, MQTT, FastAPI y Docker).`,
      `A simulated autonomous greenhouse that runs on a MAPE-K architecture and watches six metrics to keep its plants alive (using Python, MQTT, FastAPI and Docker).`),
-  'autonomous-greenhouse',di(`Código en GitHub`,`Code on GitHub`)],
+  'autonomous-greenhouse'],
  ['aparcar',di(`Aparcamiento con lógica fuzzy`,`Parking with fuzzy logic`),di(`Lógica fuzzy`,`Fuzzy logic`),
   di(`Soft computing, Control, 2026`,`Soft computing, Control, 2026`),
   di(`Controladores neuro-fuzzy que aparcan marcha atrás un coche simulado y frenan ante un obstáculo.`,
      `Neuro-fuzzy controllers that reverse a simulated car into its parking spot and brake when there is an obstacle.`),
-  'xfuzzy-control-vehiculo',di(`Código y memoria en GitHub`,`Code and report on GitHub`)],
+  'xfuzzy-control-vehiculo'],
  ['barco',di(`Gemelo digital ASV`,`ASV digital twin`),di(`Gemelo digital ASV`,`ASV digital twin`),
   di(`Robótica, Simulación, en curso`,`Robotics, Simulation, in progress`),
   di(`Mi TFG en la Escuela Técnica Superior de Ingeniería Informática de Sevilla, en progreso. Estoy creando un gemelo digital del dron de superficie BlueBoat, usando Gazebo y ROS 2, para la detección de basura flotante y vertidos de combustible en ríos, lagos y puertos.`,
      `My final-year project at the School of Computer Engineering in Seville, in progress. I am building a digital twin of the BlueBoat surface drone, using Gazebo and ROS 2, to detect floating litter and fuel spills in rivers, lakes and ports.`),
-  'gemelo-digital-asv',di(`Código en GitHub`,`Code on GitHub`)],
+  'gemelo-digital-asv'],
  ['discriminacion',di(`Discriminación y legislación de la IA`,`AI discrimination and legislation`),di(`Discriminación de la IA`,`AI discrimination`),
   di(`Gobernanza de IA, Derecho, 2026`,`AI governance, Law, 2026`),
   di(`Un ensayo sobre la discriminación algorítmica, el RGPD y el AI Act.`,
      `An essay on algorithmic discrimination, the GDPR and the AI Act.`),
-  'eu-algorithmic-discrimination',di(`Ensayo en GitHub`,`Essay on GitHub`)]];
+  'eu-algorithmic-discrimination']];
 
 /* Lo que va después de los cuatro principales. Lo demás se ve en GitHub */
 OTROS=[
@@ -81,7 +81,8 @@ OTROS=[
   di(`Programa los entrenamientos, avisa a quien juega y guarda los resultados.`,`It schedules practice matches, notifies the players and stores the results.`)]];
 
 const nOtros=di(`Otros trabajos`,`Other work`);
-const fila=([k,n,corto,campo,d,rep,ver])=>[k,corto,`<p class="campo">${campo}</p><h2>${n}</h2><p>${d}</p><p class="enlaces">${web(repo(rep),ver)}</p>`];
+const nEnlace=di(`Enlace en GitHub`,`Link on GitHub`);
+const fila=([k,n,corto,campo,d,rep])=>[k,corto,`<p class="campo">${campo}</p><h2>${n}</h2><p>${d}</p><p class="enlaces">${web(repo(rep),nEnlace)}</p>`];
 const otros=['otros',nOtros,`<h2>${nOtros}</h2><ul class="otros">${OTROS.map(([r,n,d])=>`<li>${web(repo(r),n)}<span>${d}</span></li>`).join('')}</ul><p>${di(`El resto está en`,`The rest is on`)} ${web(GH,di(`mi GitHub`,`my GitHub`))}.</p>`];
 
 PAG={
