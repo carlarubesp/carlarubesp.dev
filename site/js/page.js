@@ -157,7 +157,7 @@ function ruta(){
   }else{
    $('#puntos').innerHTML=g.puntos.map(([k,n])=>`<a href="#${pag}/${k}">${n}</a>`).join('');
    $('#contenido').innerHTML=g.alto+g.puntos.filter(q=>q[2]).map(([k,n,h])=>`<section id="${k}"><h2>${n}</h2>${h}</section>`).join('')+PIE;
-   const f=$('.foto');if(f)f.src='img/photo.svg';
+   const f=$('.foto');if(f)f.src='img/photo.jpg';
   }
   actual('#pestanas a',a=>a.hash=='#'+pag);
   mide();
